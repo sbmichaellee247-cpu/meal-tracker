@@ -78,3 +78,5 @@ export const mealFoodItemsRelations = relations(mealFoodItems, ({ one }) => ({
   meal: one(meals, {fields:[mealFoodItems.mealId], references:[meals.id]}),
   foodItem: one(foodItems, {fields:[mealFoodItems.foodItemId], references:[foodItems.id]}),
 }));
+export { relations };
+
