@@ -1,0 +1,584 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "72afaa33-76c7-496d-adea-b13e8af52df5",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "meal_type"
+      ],
+      "writes": [
+        "s|enum|public.meal_type",
+        "n|enum|public.meal_type",
+        "e|enum|public.meal_type",
+        "n|type|public.meal_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "food_items"
+      ],
+      "writes": [
+        "s|tbl|public.food_items",
+        "n|tbl|public.food_items",
+        "e|tbl|public.food_items",
+        "n|rel|public.food_items",
+        "n|type|public.food_items",
+        "n|rel|public.food_items_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "meal_food_items"
+      ],
+      "writes": [
+        "s|tbl|public.meal_food_items",
+        "n|tbl|public.meal_food_items",
+        "e|tbl|public.meal_food_items",
+        "n|rel|public.meal_food_items",
+        "n|type|public.meal_food_items",
+        "n|rel|public.meal_food_items_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "meals"
+      ],
+      "writes": [
+        "s|tbl|public.meals",
+        "n|tbl|public.meals",
+        "e|tbl|public.meals",
+        "n|rel|public.meals",
+        "n|type|public.meals",
+        "n|rel|public.meals_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.meal_type"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "food_items",
+        "food_items_user_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.food_items_user_id_idx",
+        "n|idx|public.food_items_user_id_idx",
+        "e|idx|public.food_items_user_id_idx",
+        "n|rel|public.food_items_user_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.food_items",
+        "n|sch|public",
+        "n|col|public.food_items.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "meal_food_items",
+        "meal_food_items_food_item_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.meal_food_items_food_item_id_idx",
+        "n|idx|public.meal_food_items_food_item_id_idx",
+        "e|idx|public.meal_food_items_food_item_id_idx",
+        "n|rel|public.meal_food_items_food_item_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.meal_food_items",
+        "n|sch|public",
+        "n|col|public.meal_food_items.food_item_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "meals",
+        "meals_user_eaten_at_idx"
+      ],
+      "writes": [
+        "s|idx|public.meals_user_eaten_at_idx",
+        "n|idx|public.meals_user_eaten_at_idx",
+        "e|idx|public.meals_user_eaten_at_idx",
+        "n|rel|public.meals_user_eaten_at_idx"
+      ],
+      "reads": [
+        "n|tbl|public.meals",
+        "n|sch|public",
+        "n|col|public.meals.user_id",
+        "n|col|public.meals.eaten_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "meal_food_items"
+      ],
+      "writes": [
+        "s|fk|public.meal_food_items.meal_food_items_meal_id_meals_id_fkey",
+        "n|fk|public.meal_food_items.meal_food_items_meal_id_meals_id_fkey",
+        "e|fk|public.meal_food_items.meal_food_items_meal_id_meals_id_fkey",
+        "n|con|public.meal_food_items.meal_food_items_meal_id_meals_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.meal_food_items",
+        "n|sch|public",
+        "n|tbl|public.meals",
+        "n|sch|public",
+        "n|col|public.meal_food_items.meal_id",
+        "n|col|public.meals.id",
+        "e|uniqueness|public.meals.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "meal_food_items"
+      ],
+      "writes": [
+        "s|fk|public.meal_food_items.meal_food_items_food_item_id_food_items_id_fkey",
+        "n|fk|public.meal_food_items.meal_food_items_food_item_id_food_items_id_fkey",
+        "e|fk|public.meal_food_items.meal_food_items_food_item_id_food_items_id_fkey",
+        "n|con|public.meal_food_items.meal_food_items_food_item_id_food_items_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.meal_food_items",
+        "n|sch|public",
+        "n|tbl|public.food_items",
+        "n|sch|public",
+        "n|col|public.meal_food_items.food_item_id",
+        "n|col|public.food_items.id",
+        "e|uniqueness|public.food_items.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "food_items",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "meal_food_items",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "meals",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "meal_type",
+      "values": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "snack"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "food_items",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "food_items",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "food_items",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "food_items",
+      "name": "calories",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "food_items",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meal_food_items",
+      "name": "meal_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meal_food_items",
+      "name": "food_item_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meal_food_items",
+      "name": "servings",
+      "type": "numeric(8,2)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'1'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meal_food_items",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meals",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meals",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meals",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meals",
+      "name": "meal_type",
+      "type": "meal_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meals",
+      "name": "eaten_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meals",
+      "name": "notes",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meals",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "meals",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "food_items",
+      "name": "food_items_user_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "meal_food_items",
+      "name": "meal_food_items_food_item_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "food_item_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "meals",
+      "name": "meals_user_eaten_at_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "eaten_at",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "meal_food_items",
+      "name": "meal_food_items_meal_id_meals_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "meal_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "meals",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "meal_food_items",
+      "name": "meal_food_items_food_item_id_food_items_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "food_item_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "food_items",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "meal_food_items",
+      "name": "meal_food_items_pkey",
+      "columns": [
+        "meal_id",
+        "food_item_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "food_items",
+      "name": "food_items_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "meals",
+      "name": "meals_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "meal_food_items",
+      "name": "meal_food_items_servings_positive",
+      "value": "\"servings\" > 0",
+      "entityType": "checks"
+    }
+  ]
+}
