@@ -2,6 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Documentation First (IMPORTANT)
+
+**ALWAYS refer to the relevant docs file in the `/docs` directory BEFORE generating any code.** Every time code is written or changed, first identify and read the docs file(s) that apply to the task, and follow the standards in them. Do not start coding until you have done this.
+
+Available docs:
+
+- `docs/ui.md` — UI coding standards (shadcn/ui components only; no custom UI components). Read before any UI work.
+
+When new files are added to `/docs`, add them to this list.
+
 ## Commands
 
 - `npm run dev` — start dev server at http://localhost:3000
