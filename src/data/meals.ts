@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { db } from "@/db";
+import { meals } from "@/db/schema";
 
 export async function getMealsForDate(date: Date) {
   const { userId } = await auth();
@@ -32,4 +33,19 @@ export async function getMealsForDate(date: Date) {
       ),
     ),
   }));
+}
+
+export async function createMeal(input: {
+  name?: string;
+  mealType: "breakfast" | "lunch" | "dinner" | "snack";
+  eatenAt: Date;
+}) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [meal] = await db
+    .insert(meals)
+    .values({ ...input, userId })
+    .returning();
+  return meal;
 }
