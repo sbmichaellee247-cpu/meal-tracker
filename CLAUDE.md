@@ -9,6 +9,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Available docs:
 
 - `docs/ui.md` — UI coding standards (shadcn/ui components only; no custom UI components). Read before any UI work.
+- `docs/data-fetching.md` — Data fetching standards (Server Components only; never route handlers; DB queries via `src/data` helpers using Drizzle, no raw SQL; users may only access their own data). Read before any data fetching work.
+- `docs/auth.md` — Authentication standards (Clerk only; server-side `auth()` checks; route protection via `src/proxy.ts`). Read before any auth-related work.
+- `docs/data-mutations.md` — Data mutation standards (Server Actions in co-located `actions.ts` files only; DB writes via `src/data` helpers using Drizzle, no raw SQL; explicitly typed params, no `FormData`, all args validated with Zod). Read before any data mutation work.
 
 When new files are added to `/docs`, add them to this list.
 

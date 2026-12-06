@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 
@@ -23,10 +23,14 @@ export function MealForm() {
   const [isPending, startTransition] = useTransition();
   const [name, setName] = useState("");
   const [mealType, setMealType] = useState<MealType>("breakfast");
-  const [eatenAt, setEatenAt] = useState(() =>
-    format(new Date(), "yyyy-MM-dd'T'HH:mm"),
-  );
+  const [eatenAt, setEatenAt] = useState("");
   const [error, setError] = useState<string | null>(null);
+
+  // Defer reading the current time to the client so prerender stays stable.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEatenAt(format(new Date(), "yyyy-MM-dd'T'HH:mm"));
+  }, []);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

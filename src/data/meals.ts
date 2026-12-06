@@ -1,4 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
+import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { meals } from "@/db/schema";
 
@@ -48,4 +49,34 @@ export async function createMeal(input: {
     .values({ ...input, userId })
     .returning();
   return meal;
+}
+
+export async function getMeal(id: string) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [meal] = await db
+    .select()
+    .from(meals)
+    .where(and(eq(meals.id, id), eq(meals.userId, userId)));
+  return meal ?? null;
+}
+
+export async function updateMeal(
+  id: string,
+  input: {
+    name: string | null;
+    mealType: "breakfast" | "lunch" | "dinner" | "snack";
+    eatenAt: Date;
+  },
+) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [meal] = await db
+    .update(meals)
+    .set(input)
+    .where(and(eq(meals.id, id), eq(meals.userId, userId)))
+    .returning();
+  return meal ?? null;
 }
