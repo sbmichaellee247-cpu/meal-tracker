@@ -1,8 +1,10 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { io } from "next/cache";
 import { format, isValid, parse } from "date-fns";
 
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -20,7 +22,15 @@ export default function DashboardPage({
 }) {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-6">
-      <h1 className="text-2xl font-semibold">Dashboard</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-semibold">Dashboard</h1>
+        <Button
+          nativeButton={false}
+          render={<Link href="/dashboard/meals/new" />}
+        >
+          Log new meal
+        </Button>
+      </div>
 
       <Suspense
         fallback={
@@ -68,7 +78,11 @@ async function DashboardMeals({
             </p>
           )}
           {meals.map((meal) => (
-            <div key={meal.id} className="flex items-center justify-between gap-4">
+            <Link
+              key={meal.id}
+              href={`/dashboard/meals/${meal.id}`}
+              className="hover:bg-accent -mx-2 flex items-center justify-between gap-4 rounded-md p-2 transition-colors"
+            >
               <div className="flex flex-col gap-1">
                 <span className="font-medium">{meal.name || "Untitled meal"}</span>
                 <Badge variant="secondary" className="w-fit capitalize">
@@ -78,7 +92,7 @@ async function DashboardMeals({
               <span className="text-muted-foreground text-sm">
                 {meal.calories} kcal
               </span>
-            </div>
+            </Link>
           ))}
         </CardContent>
       </Card>
