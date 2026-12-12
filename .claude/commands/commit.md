@@ -1,0 +1,1 @@
+Generate a commit message based on the changes within the current project files. The commit message must be short and to the point, and provide a clear summary of the changes. Then commit those changes.
