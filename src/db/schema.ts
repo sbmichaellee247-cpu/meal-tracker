@@ -44,12 +44,15 @@ export const foodItems = pgTable(
   'food_items',
   {
     id: uuid().primaryKey().defaultRandom(),
+    // Clerk user id; food items are private to each user.
+    userId: text('user_id').notNull(),
     name: text().notNull(),
     // Calories per one serving.
     calories: integer(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow(),
   },
+  (t) => [index('food_items_user_id_idx').on(t.userId)],
 );
 
 export const mealFoodItems = pgTable(
